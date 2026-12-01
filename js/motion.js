@@ -116,4 +116,94 @@
       runSplit();
     }
   }
+
+  /* ---------- section reveals ---------- */
+
+  // Everything animated registers here first, so a block and its children
+  // never get two animations stacked on top of each other.
+  var claimed = new Set();
+  function claim(el) {
+    if (claimed.has(el)) return false;
+    claimed.add(el);
+    return true;
+  }
+  function insideClaimed(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && c.contains(el)) found = true; });
+    return found;
+  }
+  function hasClaimedInside(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && el.contains(c)) found = true; });
+    return found;
+  }
+
+  var HIDDEN = { opacity: 0, y: 30 };
+
+  // grouped things — the three steps, the pricing rows — rise
+  // together with a small stagger rather than one lonely fade each
+  var groups = [
+    { box: '.how', item: ':scope > div' },
+    { box: 'table.pricing', item: 'tr' }
+  ];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g.box).forEach(function (box) {
+      var items = Array.prototype.filter.call(box.querySelectorAll(g.item), claim);
+      if (!items.length) return;
+      gsap.set(items, HIDDEN);
+      ScrollTrigger.batch(items, {
+        start: 'top 80%',
+        once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 });
+        }
+      });
+    });
+  });
+
+  // everything else — section headings, intros, the quote, the maker
+  // columns, the whole FAQ — fades up on its own as it arrives.
+  // .faq comes first so its h2 isn't claimed separately from the block.
+  var singleSelectors = [
+    '.faq',
+    'section.block h2',
+    'section.block p.intro',
+    '.one-quote',
+    '.maker > div',
+    '.pricing .fineprint'
+  ];
+  var singles = [];
+  singleSelectors.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
+      claim(el);
+      singles.push(el);
+    });
+  });
+  singles.forEach(function (el) {
+    gsap.set(el, HIDDEN);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
+    });
+  });
+
+  /* ---------- parallax on the wide invoice shot ---------- */
+  // Kept small: the image is scaled up a touch so it has room to drift
+  // inside its frame without ever showing an edge.
+  document.querySelectorAll('.shot-wide img').forEach(function (img) {
+    gsap.set(img, { scale: 1.2 });
+    gsap.fromTo(img, { yPercent: -9 }, {
+      yPercent: 9,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: img.closest('figure') || img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
 })();
