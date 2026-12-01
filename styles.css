@@ -109,13 +109,14 @@ section[id] { scroll-margin-top: 88px; }
 
 .lrow {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) 118px 84px 104px 132px;
+  grid-template-columns: 84px minmax(0, 1fr) 138px 78px 104px 132px;
   grid-template-areas: "inv client due late amount action";
   column-gap: 18px; align-items: baseline;
   padding: 13px 0;
   border-bottom: 1px solid var(--line);
   position: relative;
 }
+.c-inv, .c-due, .c-late, .c-amount { white-space: nowrap; }
 .c-inv { grid-area: inv; }
 .c-client { grid-area: client; }
 .c-due { grid-area: due; }
@@ -329,6 +330,13 @@ footer a { color: var(--muted); }
   .plan-cta { margin-top: 6px; }
   .topnav a { margin-left: 13px; font-size: 14px; }
   .topnav a.btn { padding: 8px 13px; }
+}
+
+@media (max-width: 560px) {
+  .topbar .wrap { flex-wrap: wrap; row-gap: 6px; }
+  .topnav { display: flex; align-items: center; margin-left: auto; }
+  .topnav a { margin-left: 12px; }
+  .topnav a:first-child { margin-left: 0; }
 }
 
 @media (max-width: 760px) {
