@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybook — invoicing for freelancers</title>
+<meta name="description" content="Daybook is a small invoicing tool for freelancers. Send invoices, see who owes you, chase the late ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">daybook<span class="tick">.</span></a>
+    <nav class="topnav">
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="app.html?demo=1">Try the demo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Invoices, and a straight answer to “who owes me?”</h1>
+        <p class="lede">Daybook is a small invoicing tool for freelancers. You
+        send the invoice, it keeps track of the rest — what's out, what's
+        late, and what landed this month.</p>
+        <div class="cta-row">
+          <a class="btn big" href="app.html?demo=1">Try the demo</a>
+          <a class="btn big plain" href="signup.html">Sign up</a>
+        </div>
+        <p class="fineprint">The demo is a working account with a designer's
+        books already in it. No email required to look around.</p>
+      </div>
+      <figure class="shot" style="margin:0;">
+        <img src="screenshots/dashboard.png" alt="The Daybook dashboard: money owed, paid this month, and the overdue list">
+        <figcaption>The dashboard. The overdue list at the top is the point of the whole thing.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>How it goes</h2>
+    <p class="intro">Nothing exotic. Three steps, same as you've always done
+    it — the difference is the tool remembers, so you don't have to.</p>
+    <div class="how">
+      <div>
+        <span class="n">step 1</span>
+        <h3>Add the client once</h3>
+        <p>Name, company, billing address. Next time they're a dropdown,
+        and every invoice you've sent them sits on their page.</p>
+      </div>
+      <div>
+        <span class="n">step 2</span>
+        <h3>Write the invoice</h3>
+        <p>Line items, quantities, tax if you charge it. The maths is done
+        as you type. Print it or save it as a PDF when you're ready to send.</p>
+      </div>
+      <div>
+        <span class="n">step 3</span>
+        <h3>Watch the due date do the work</h3>
+        <p>An unpaid invoice past its due date lands on the overdue list on
+        its own. When you chase it, Daybook drafts the awkward email —
+        friendly, firm, or final — with the real amount already in it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <figure class="shot shot-wide" style="margin:0;">
+      <img src="screenshots/invoice.png" alt="A Daybook invoice document, ready to print">
+      <figcaption>What the client gets: a plain invoice that prints cleanly. Your business name and address come from Settings.</figcaption>
+    </figure>
+  </section>
+
+  <section class="block">
+    <blockquote class="one-quote">
+      <p>“The overdue list is the whole reason I pay for it. I used to find
+      late invoices by accident.”</p>
+      <cite>Priya Nair, wedding photographer, Austin</cite>
+    </blockquote>
+  </section>
+
+  <section class="block" id="pricing">
+    <h2>Pricing</h2>
+    <p class="intro">Two plans. The difference is seats, not features held
+    hostage.</p>
+    <table class="pricing">
+      <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
+      <tr>
+        <td><strong>Solo</strong></td>
+        <td class="price">$9/mo</td>
+        <td>One seat. Unlimited clients and invoices, overdue tracking, reminder drafts, print/PDF.</td>
+      </tr>
+      <tr>
+        <td><strong>Studio</strong></td>
+        <td class="price">$19/mo</td>
+        <td>Three seats sharing one set of books, for small studios where more than one person sends invoices.</td>
+      </tr>
+    </table>
+    <p class="fineprint" style="margin-top:12px;">Prices in USD. Cancel whenever; your invoices stay readable after you do.</p>
+  </section>
+
+  <section class="block">
+    <div class="maker">
+      <div>
+        <h2>Why this exists</h2>
+        <p>I built Daybook because I was sending invoices from a Word doc.
+        I'd rename the file, change the number, forget to change the date,
+        and once — once — sent a client an invoice with the previous
+        client's name on it.</p>
+        <p>The big accounting packages were more than I needed and priced
+        like it. So this is the small version: clients, invoices, and an
+        honest list of what's outstanding. It does those things properly
+        and stays out of the way otherwise.</p>
+        <p><a class="btn" href="app.html?demo=1">See it with real data in it</a></p>
+      </div>
+      <div>
+        <h2 style="font-size:19px;">What it deliberately doesn't do</h2>
+        <p style="color:#3d3a34;">No expense tracking, no time tracking, no
+        inventory, no payroll. If you need those, you need a bigger tool
+        and that's fine. Daybook is for the send-invoice, get-paid part of
+        freelance life.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block faq" id="faq">
+    <h2>Questions</h2>
+    <h3>Do I need a card to try it?</h3>
+    <p>No. The demo opens a working account with data already in it. Click
+    around, send nothing, break nothing.</p>
+    <h3>How does an invoice get to my client?</h3>
+    <p>Print it or save it as a PDF from the invoice page and send it the
+    way you already talk to them — email, message, carrier pigeon. Daybook
+    keeps the record; you're the postman.</p>
+    <h3>What happens when an invoice goes overdue?</h3>
+    <p>Nothing dramatic. It shows up on your dashboard's overdue list with
+    the number of days next to it, and the Remind button drafts the email
+    for you. Whether it gets paid after that is between you and the client.</p>
+    <h3>Can I use my own currency and tax rate?</h3>
+    <p>Yes — both live in Settings, along with your business name and
+    address, and they appear on every invoice from then on.</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>daybook<span style="color:var(--accent)">.</span> — invoicing for freelancers.</span>
+    <span><a href="login.html">Log in</a> &nbsp;·&nbsp; <a href="signup.html">Sign up</a> &nbsp;·&nbsp; <a href="app.html?demo=1">Demo</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
