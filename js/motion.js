@@ -77,8 +77,8 @@
   }
 
   var heroH1 = document.querySelector('.hero h1');
-  var heroShot = document.querySelector('.hero .shot');
-  var heroRest = document.querySelectorAll('.hero .lede, .hero .cta-row, .hero .fineprint');
+  var heroShot = document.querySelector('.hero .browser');
+  var heroRest = document.querySelectorAll('.hero .lede, .hero .cta-row, .hero .fineprint, .hero .stats-row');
 
   if (heroRest.length) {
     gsap.set(heroRest, { opacity: 0, y: 22 });
@@ -91,7 +91,20 @@
       { clipPath: 'inset(0 0 100% 0)' },
       { clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'expo.out', delay: 0.15 });
     if (heroImg) {
-      gsap.fromTo(heroImg, { scale: 1.18 }, { scale: 1, duration: 1.2, ease: 'expo.out', delay: 0.15 });
+      // the screenshot is taller than its window (see styles.css), so
+      // it can drift up a few percent as the hero scrolls away — the
+      // page inside the frame moves slightly slower than the page
+      // around it. Kept small: it should feel like depth, not a ride.
+      gsap.fromTo(heroImg, { yPercent: 0 }, {
+        yPercent: -8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroShot,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
     }
   }
 

@@ -19,8 +19,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 .w-inner { display: block; will-change: transform; }
 
-.hero .shot { will-change: clip-path; }
-.hero .shot img { will-change: transform; }
+.hero .browser { will-change: clip-path; }
+.hero .browser img { will-change: transform; }
 
 /* the wide invoice shot drifts inside its frame (motion.js scales it
    up first) — the frame has to clip, or the drift spills over the text */
