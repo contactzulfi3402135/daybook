@@ -51,17 +51,15 @@ html.lenis, html.lenis body { height: auto; }
 .btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out, border-color 0.2s ease-out; }
 .btn:active { transform: scale(0.97); }
 
-/* pricing rows lean in slightly on hover — a nudge, not a jump */
-table.pricing tr { transition: background-color 0.2s ease-out; }
-table.pricing tr:hover { background: #eceae5; }
-table.pricing td:first-child { transition: padding-left 0.2s ease-out; }
-table.pricing tr:hover td:first-child { padding-left: 20px; }
+/* plan cards firm up their border on hover — a nudge, not a jump */
+.plan { transition: border-color 0.2s ease-out; }
+.plan:hover { border-color: #b9b3a7; }
+.plan-pro:hover { border-color: var(--accent-dark); }
 
 /* ---------- reduced motion ---------- */
 /* motion.js already refuses to run for these users; this covers the
    pure-CSS pieces (the hover transitions) too. */
 @media (prefers-reduced-motion: reduce) {
-  .btn, .topnav a::after,
-  table.pricing tr, table.pricing td:first-child,
-  .quotes-track { transition: none; }
+  .btn, .topnav a::after, .plan,
+  .quotes-track, .acc-panel { transition: none; }
 }

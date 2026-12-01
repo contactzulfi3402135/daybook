@@ -157,7 +157,7 @@
   // together with a small stagger rather than one lonely fade each
   var groups = [
     { box: '.how', item: ':scope > div' },
-    { box: 'table.pricing', item: 'tr' },
+    { box: '.plans', item: '.plan' },
     { box: 'table.compare', item: 'tr' }
   ];
   groups.forEach(function (g) {
@@ -185,7 +185,7 @@
     '.quotes-wrap',
     '.features-tabs',
     '.maker > div',
-    '.pricing .fineprint'
+    '#pricing .fineprint'
   ];
   var singles = [];
   singleSelectors.forEach(function (sel) {

@@ -52,4 +52,23 @@
     show(0);
     play();
   }
+
+  /* ------------------------------------------------------ accordion */
+  var accBtns = document.querySelectorAll('.acc-btn');
+  accBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.acc-item');
+      var panel = item.querySelector('.acc-panel');
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      // one open at a time — a wall of open answers helps nobody
+      accBtns.forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.closest('.acc-item').querySelector('.acc-panel').style.maxHeight = '0px';
+      });
+      if (!wasOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
 })();

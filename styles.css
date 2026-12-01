@@ -226,22 +226,44 @@ table.compare td.them { color: var(--muted); }
 .qbtn:hover { border-color: var(--ink); }
 .qcount { font-size: 13px; color: var(--muted); }
 
-/* pricing — it's a SaaS, a plain table is the honest format */
-table.pricing {
-  border-collapse: collapse; background: var(--panel);
-  border: 1px solid var(--line); width: 100%; max-width: 640px;
+/* pricing — two cards, the free one first. It's a small tool;
+   a pricing page with a comparison matrix would be theatre. */
+.plans {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  max-width: 760px;
 }
-table.pricing th, table.pricing td {
-  text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-table.pricing th { font-weight: 600; background: #eceae5; }
-table.pricing tr:last-child td { border-bottom: none; }
-table.pricing td.price { font-family: "IBM Plex Mono", monospace; }
+.plan { background: var(--panel); border: 1px solid var(--line); padding: 24px; }
+.plan h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+.plan-price { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.plan-price .mono { font-size: 22px; color: var(--ink); }
+.plan ul { margin: 0 0 20px; padding-left: 18px; color: #3d3a34; font-size: 15px; }
+.plan ul li { margin-bottom: 6px; }
+.plan p:last-child { margin-bottom: 0; }
+.plan-pro { border-color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
 
 .faq { max-width: 640px; }
-.faq h3 { font-size: 16px; margin: 22px 0 4px; font-weight: 600; }
-.faq p { margin: 0; color: #3d3a34; }
+
+/* --------------------------------------------------------- accordion */
+
+.acc { border: 1px solid var(--line); background: var(--panel); }
+.acc-item + .acc-item { border-top: 1px solid var(--line); }
+.acc-head { margin: 0; }
+.acc-btn {
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+  background: none; border: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  width: 100%; text-align: left; padding: 16px 20px;
+}
+.acc-btn::after {
+  content: '+'; font-family: "IBM Plex Mono", monospace;
+  color: var(--accent); font-size: 18px; font-weight: 400;
+}
+.acc-btn[aria-expanded="true"]::after { content: '–'; }
+.acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.acc-panel p {
+  margin: 0; padding: 0 20px 18px;
+  color: #3d3a34; font-size: 15px; max-width: 580px;
+}
 
 .maker {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -293,4 +315,6 @@ footer a { color: var(--muted); }
   .hero h1 { font-size: 32px; }
   .tab-panel { grid-template-columns: 1fr; }
   .stats-row { gap: 24px; }
+  .plans { grid-template-columns: 1fr; }
+  table.compare td.job { white-space: normal; }
 }

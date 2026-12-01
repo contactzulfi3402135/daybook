@@ -239,21 +239,32 @@
 
   <section class="block" id="pricing">
     <h2>Pricing</h2>
-    <p class="intro">Two plans. The difference is seats, not features held
-    hostage.</p>
-    <table class="pricing">
-      <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
-      <tr>
-        <td><strong>Solo</strong></td>
-        <td class="price">$9/mo</td>
-        <td>One seat. Unlimited clients and invoices, overdue tracking, reminder drafts, print/PDF.</td>
-      </tr>
-      <tr>
-        <td><strong>Studio</strong></td>
-        <td class="price">$19/mo</td>
-        <td>Three seats sharing one set of books, for small studios where more than one person sends invoices.</td>
-      </tr>
-    </table>
+    <p class="intro">Start free. The paid plan is there for when the
+    books get busy — not before.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="plan-price"><span class="mono">$0</span> free, for good</p>
+        <ul>
+          <li>Up to 5 clients</li>
+          <li>10 invoices a month</li>
+          <li>The overdue list on your dashboard</li>
+          <li>Print and PDF invoices</li>
+        </ul>
+        <p><a class="btn plain" href="signup.html">Start free</a></p>
+      </div>
+      <div class="plan plan-pro">
+        <h3>Pro</h3>
+        <p class="plan-price"><span class="mono">$9</span> a month</p>
+        <ul>
+          <li>Unlimited clients and invoices</li>
+          <li>Reminder drafts — friendly, firm, final</li>
+          <li>Your currency and tax rate in Settings</li>
+          <li>Up to three seats on one set of books</li>
+        </ul>
+        <p><a class="btn" href="signup.html">Start free</a></p>
+      </div>
+    </div>
     <p class="fineprint" style="margin-top:12px;">Prices in USD. Cancel whenever; your invoices stay readable after you do.</p>
   </section>
 
@@ -283,20 +294,53 @@
 
   <section class="block faq" id="faq">
     <h2>Questions</h2>
-    <h3>Do I need a card to try it?</h3>
-    <p>No. The demo opens a working account with data already in it. Click
-    around, send nothing, break nothing.</p>
-    <h3>How does an invoice get to my client?</h3>
-    <p>Print it or save it as a PDF from the invoice page and send it the
-    way you already talk to them — email, message, carrier pigeon. Daybook
-    keeps the record; you're the postman.</p>
-    <h3>What happens when an invoice goes overdue?</h3>
-    <p>Nothing dramatic. It shows up on your dashboard's overdue list with
-    the number of days next to it, and the Remind button drafts the email
-    for you. Whether it gets paid after that is between you and the client.</p>
-    <h3>Can I use my own currency and tax rate?</h3>
-    <p>Yes — both live in Settings, along with your business name and
-    address, and they appear on every invoice from then on.</p>
+    <div class="acc">
+      <div class="acc-item">
+        <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Is my data stored online?</button></h3>
+        <div class="acc-panel">
+          <p>No. Your clients and invoices live in your browser, on your
+          own machine — there's no Daybook server keeping a copy. The
+          trade, stated plainly: clear your browser's data or change
+          computers and they're gone, so keep PDFs of the invoices that
+          matter.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Can I use my own logo?</button></h3>
+        <div class="acc-panel">
+          <p>Not yet. What prints at the top of every invoice is your
+          business name and address, from Settings. A logo upload is on
+          the list — I'd rather say that than pretend it's already
+          there.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Does it send reminders automatically?</button></h3>
+        <div class="acc-panel">
+          <p>No, and that's deliberate. Daybook drafts the email — the
+          amount, the due date, the days late — and you read it and send
+          it yourself. Software shouldn't be writing to your clients
+          behind your back.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Can clients pay online?</button></h3>
+        <div class="acc-panel">
+          <p>No. There's no payment button, and nobody skims a card fee
+          off your invoice. You send it as a printout or PDF, the client
+          pays the way they always have, and you record the payment when
+          it lands.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Can I cancel?</button></h3>
+        <div class="acc-panel">
+          <p>Whenever you like. No contract, no cancellation maze, no
+          retention specialist. Your invoices stay readable in the
+          browser afterwards — they're your records, not a hostage.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
 </div>
