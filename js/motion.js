@@ -182,6 +182,7 @@
     'section.block h2',
     'section.block p.intro',
     '.one-quote',
+    '.features-tabs',
     '.maker > div',
     '.pricing .fineprint'
   ];

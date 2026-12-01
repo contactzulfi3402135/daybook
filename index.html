@@ -94,6 +94,73 @@
     </div>
   </section>
 
+  <section class="block" id="features">
+    <h2>The four jobs it does</h2>
+    <p class="intro">One tool, four recurring chores. This is close to the
+    whole feature list — if a job isn't here, Daybook doesn't pretend
+    to do it.</p>
+    <div class="features-tabs">
+      <div class="tabbar" role="tablist" aria-label="Features">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="invoicing">Invoicing</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="reminders">Reminders</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="clients">Clients</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="payments">Payments</button>
+      </div>
+      <div class="tab-panel is-active" data-panel="invoicing">
+        <figure class="shot" style="margin:0;">
+          <img src="screenshots/invoice-form.png" alt="Writing an invoice in Daybook: line items with the total worked out as you type">
+        </figure>
+        <div class="tab-copy">
+          <h3>Totals that do themselves</h3>
+          <p>Line items, quantities, tax if you charge it — the maths
+          updates as you type, so the number at the bottom is never a
+          surprise, and never wrong in the client's favour.</p>
+          <p>When it's ready it prints as a plain, tidy invoice with your
+          business name and address at the top.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="reminders">
+        <figure class="shot" style="margin:0;">
+          <img src="screenshots/reminder.png" alt="A reminder draft in Daybook, written from an overdue invoice's real amount and due date">
+        </figure>
+        <div class="tab-copy">
+          <h3>The awkward email, drafted</h3>
+          <p>When an invoice goes past its due date, the Remind button
+          writes the email for you — the amount, the due date and the
+          days late are already filled in from the invoice itself.</p>
+          <p>Three tones: friendly, firm, final notice. You read it,
+          adjust it, and send it yourself. Nothing goes out on its own.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="clients">
+        <figure class="shot" style="margin:0;">
+          <img src="screenshots/clients.png" alt="The Daybook client list: what each client has been invoiced and what they still owe">
+        </figure>
+        <div class="tab-copy">
+          <h3>Everyone you bill, in one list</h3>
+          <p>Add a client once and they're a dropdown forever after.
+          The list keeps what each client has been invoiced in total,
+          and — the useful column — what they still owe.</p>
+          <p>Open a client and every invoice you've sent them is there,
+          paid and unpaid alike.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="payments">
+        <figure class="shot" style="margin:0;">
+          <img src="screenshots/paid.png" alt="A paid invoice in Daybook, marked paid with the date the money landed">
+        </figure>
+        <div class="tab-copy">
+          <h3>Paid is a fact, not a feeling</h3>
+          <p>When the money lands, one click records it. The invoice is
+          marked paid with the date, the dashboard totals move, and the
+          overdue list gets shorter.</p>
+          <p>What you're owed is always today's number — not an estimate
+          from the last time you sat down and counted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <figure class="shot shot-wide" style="margin:0;">
       <img src="screenshots/invoice.png" alt="A Daybook invoice document, ready to print">
@@ -184,5 +251,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/landing.js"></script>
 </body>
 </html>
