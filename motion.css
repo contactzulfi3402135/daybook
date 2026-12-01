@@ -26,3 +26,41 @@ html.lenis, html.lenis body { height: auto; }
    up first) — the frame has to clip, or the drift spills over the text */
 .shot-wide { overflow: hidden; }
 .shot-wide img { will-change: transform; }
+
+/* ---------- header stays put ---------- */
+/* The whole header sticks: the demo button and Sign up stay one
+   glance away however far down the page someone has read. */
+.topbar { position: sticky; top: 0; z-index: 55; }
+#pricing, #faq { scroll-margin-top: 90px; }
+
+/* ---------- micro-interactions ---------- */
+
+/* nav links grow a line underneath instead of taking the browser's
+   default underline */
+.topnav a:not(.btn) { position: relative; }
+.topnav a:not(.btn)::after {
+  content: ''; position: absolute; left: 0; bottom: -5px;
+  width: 100%; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.22s ease-out;
+}
+.topnav a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+.topnav a:hover { text-decoration: none; }
+
+/* buttons press, they don't just change colour */
+.btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out, border-color 0.2s ease-out; }
+.btn:active { transform: scale(0.97); }
+
+/* pricing rows lean in slightly on hover — a nudge, not a jump */
+table.pricing tr { transition: background-color 0.2s ease-out; }
+table.pricing tr:hover { background: #eceae5; }
+table.pricing td:first-child { transition: padding-left 0.2s ease-out; }
+table.pricing tr:hover td:first-child { padding-left: 20px; }
+
+/* ---------- reduced motion ---------- */
+/* motion.js already refuses to run for these users; this covers the
+   pure-CSS pieces (the hover transitions) too. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .topnav a::after,
+  table.pricing tr, table.pricing td:first-child { transition: none; }
+}
