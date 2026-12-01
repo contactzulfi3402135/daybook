@@ -140,7 +140,7 @@ function seedDemoUser(db) {
     inv(1040, 'c_fern', [{ desc: 'Yard sign design', qty: 6, rate: 85 }], 37, 14, 'sent', null),
     inv(1041, 'c_lumen', [{ desc: 'Gift card design + print setup', qty: 1, rate: 300 }], 29, 14, 'sent', null),
     inv(1042, 'c_carter', [{ desc: 'Open house flyer, 2 versions', qty: 2, rate: 175 }], 16, 14, 'sent', null),
-    inv(1043, 'c_holloway', [{ desc: 'Annual report layout, 24 pages', qty: 24, rate: 95 }], 6, 14, 'paid', 2),
+    inv(1043, 'c_holloway', [{ desc: 'Annual report layout, 24 pages', qty: 24, rate: 95 }], 6, 14, 'paid', 0),
     inv(1044, 'c_bloom', [{ desc: 'Holiday gift box sleeve', qty: 1, rate: 520 }], 2, 14, 'draft', null, 'Waiting on final dieline from printer.')
   ];
 
