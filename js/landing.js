@@ -21,4 +21,35 @@
       });
     });
   });
+
+  /* ------------------------------------------------------- quotes */
+  var track = document.querySelector('.quotes-track');
+  if (track) {
+    var slides = track.children.length;
+    var qi = 0, timer = null;
+    var count = document.getElementById('q-count');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(n) {
+      qi = ((n % slides) + slides) % slides;
+      track.style.transform = 'translateX(' + (-qi * 100) + '%)';
+      if (count) count.textContent = (qi + 1) + ' / ' + slides;
+    }
+    function play() {
+      if (reduced || timer) return; // reduced motion: no auto-advance, ever
+      timer = setInterval(function () { show(qi + 1); }, 6000);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    document.getElementById('q-prev').addEventListener('click', function () { show(qi - 1); });
+    document.getElementById('q-next').addEventListener('click', function () { show(qi + 1); });
+    var wrap = document.querySelector('.quotes-wrap');
+    wrap.addEventListener('mouseenter', stop);
+    wrap.addEventListener('mouseleave', play);
+    wrap.addEventListener('focusin', stop);
+    wrap.addEventListener('focusout', play);
+    show(0);
+    play();
+  }
 })();

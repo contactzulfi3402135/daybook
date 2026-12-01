@@ -195,6 +195,37 @@ blockquote.one-quote {
 blockquote.one-quote p { margin: 0 0 8px; font-size: 18px; }
 blockquote.one-quote cite { font-style: normal; color: var(--muted); font-size: 14px; }
 
+/* ------------------------------------------------- comparison table */
+
+table.compare {
+  border-collapse: collapse; background: var(--panel);
+  border: 1px solid var(--line); width: 100%; max-width: 860px;
+}
+table.compare th, table.compare td {
+  text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  font-size: 15px; vertical-align: top;
+}
+table.compare th { font-weight: 600; background: #eceae5; }
+table.compare th.us { color: var(--accent-dark); }
+table.compare tr:last-child td { border-bottom: none; }
+table.compare td.job { font-weight: 500; white-space: nowrap; }
+table.compare td.them { color: var(--muted); }
+
+/* -------------------------------------------------------- quotes */
+
+.quotes-wrap { max-width: 720px; }
+.quotes-viewport { overflow: hidden; }
+.quotes-track { display: flex; transition: transform 0.55s ease; }
+.quotes-track blockquote.one-quote { flex: 0 0 100%; max-width: none; }
+.quotes-nav { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.qbtn {
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 3px;
+  width: 38px; height: 38px; cursor: pointer; line-height: 1;
+}
+.qbtn:hover { border-color: var(--ink); }
+.qcount { font-size: 13px; color: var(--muted); }
+
 /* pricing — it's a SaaS, a plain table is the honest format */
 table.pricing {
   border-collapse: collapse; background: var(--panel);

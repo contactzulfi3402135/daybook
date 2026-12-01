@@ -62,5 +62,6 @@ table.pricing tr:hover td:first-child { padding-left: 20px; }
    pure-CSS pieces (the hover transitions) too. */
 @media (prefers-reduced-motion: reduce) {
   .btn, .topnav a::after,
-  table.pricing tr, table.pricing td:first-child { transition: none; }
+  table.pricing tr, table.pricing td:first-child,
+  .quotes-track { transition: none; }
 }

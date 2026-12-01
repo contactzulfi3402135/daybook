@@ -157,7 +157,8 @@
   // together with a small stagger rather than one lonely fade each
   var groups = [
     { box: '.how', item: ':scope > div' },
-    { box: 'table.pricing', item: 'tr' }
+    { box: 'table.pricing', item: 'tr' },
+    { box: 'table.compare', item: 'tr' }
   ];
   groups.forEach(function (g) {
     document.querySelectorAll(g.box).forEach(function (box) {
@@ -181,7 +182,7 @@
     '.faq',
     'section.block h2',
     'section.block p.intro',
-    '.one-quote',
+    '.quotes-wrap',
     '.features-tabs',
     '.maker > div',
     '.pricing .fineprint'
