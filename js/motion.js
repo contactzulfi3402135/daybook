@@ -96,7 +96,7 @@
       // page inside the frame moves slightly slower than the page
       // around it. Kept small: it should feel like depth, not a ride.
       gsap.fromTo(heroImg, { yPercent: 0 }, {
-        yPercent: -8,
+        yPercent: -6,
         ease: 'none',
         scrollTrigger: {
           trigger: heroShot,
