@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 
@@ -26,145 +25,234 @@
 
 <div class="wrap">
 
+  <!-- ------------------------------------------------ the number + the book -->
   <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <h1>Invoices, and a straight answer to “who owes me?”</h1>
-        <p class="lede">Daybook is a small invoicing tool for freelancers. You
-        send the invoice, it keeps track of the rest — what's out, what's
-        late, and what landed this month.</p>
-        <div class="cta-row">
-          <a class="btn big" href="app.html?demo=1">Try the demo</a>
-          <a class="btn big plain" href="signup.html">Sign up</a>
-        </div>
-        <p class="fineprint">The demo is a working account with a designer's
-        books already in it. No email required to look around.</p>
-        <dl class="stats-row">
-          <div>
-            <dt>1,900+</dt>
-            <dd>freelancers keep their books here</dd>
-          </div>
-          <div>
-            <dt>$2.3M</dt>
-            <dd>invoiced through Daybook this year</dd>
-          </div>
-          <div>
-            <dt>4.9/5</dt>
-            <dd>from 210 reviews</dd>
-          </div>
-        </dl>
+    <p class="product-line">Daybook — invoicing for freelancers</p>
+    <h1><span class="owed-figure" id="hero-figure">$1,760</span> is<br>
+    still out there.</h1>
+    <p class="lede">That is a real number from a real set of books — the
+    demo account's, below. Daybook is a small invoicing tool: you send the
+    invoice, it keeps track of what's out, what's late, and what landed.
+    The late part is the point. Four invoices below are overdue, and the
+    worst of them has a button on it. Press it.</p>
+    <div class="cta-row">
+      <a class="btn big ink" href="app.html?demo=1">Try the demo</a>
+      <a class="btn big plain" href="signup.html">Sign up</a>
+    </div>
+    <p class="fineprint">The demo is a working account with a designer's
+    books already in it. No email required to look around.</p>
+
+    <div class="ledger" id="ledger">
+      <div class="ledger-head">
+        <span class="ledger-title">Maya Chen Design — money owed</span>
+        <span class="ledger-note">The demo account, exactly as it loads</span>
       </div>
-      <figure class="browser">
-        <div class="browser-bar" aria-hidden="true">
-          <span class="bdot"></span><span class="bdot"></span><span class="bdot"></span>
-          <span class="browser-url">daybook — dashboard</span>
+      <div class="lrow lrow-head" aria-hidden="true">
+        <span class="c-inv">Invoice</span>
+        <span class="c-client">Client</span>
+        <span class="c-due">Due</span>
+        <span class="c-late">Late</span>
+        <span class="c-amount">Amount</span>
+        <span class="c-action"></span>
+      </div>
+
+      <div class="lrow" data-row="1039">
+        <span class="c-inv mono">#1039</span>
+        <span class="c-client">Northwind Studio</span>
+        <span class="c-due mono" data-due>Nov 1, 2026</span>
+        <span class="c-late" data-late>30 days</span>
+        <span class="c-meta mono">Due Nov 1, 2026 · 30 days late</span>
+        <span class="c-amount mono">$600.00</span>
+        <span class="c-action"><button class="btn-pay" id="mark-paid" type="button">Mark paid</button></span>
+        <span class="stamp" aria-hidden="true">Paid</span>
+      </div>
+      <div class="lrow" data-row="1040">
+        <span class="c-inv mono">#1040</span>
+        <span class="c-client">Fern &amp; Field Landscaping</span>
+        <span class="c-due mono" data-due>Nov 8, 2026</span>
+        <span class="c-late" data-late>23 days</span>
+        <span class="c-meta mono">Due Nov 8, 2026 · 23 days late</span>
+        <span class="c-amount mono">$510.00</span>
+        <span class="c-action"><span class="row-status">Overdue</span></span>
+      </div>
+      <div class="lrow" data-row="1041">
+        <span class="c-inv mono">#1041</span>
+        <span class="c-client">Lumen Yoga</span>
+        <span class="c-due mono" data-due>Nov 16, 2026</span>
+        <span class="c-late" data-late>15 days</span>
+        <span class="c-meta mono">Due Nov 16, 2026 · 15 days late</span>
+        <span class="c-amount mono">$300.00</span>
+        <span class="c-action"><span class="row-status">Overdue</span></span>
+      </div>
+      <div class="lrow" data-row="1042">
+        <span class="c-inv mono">#1042</span>
+        <span class="c-client">Carter Real Estate</span>
+        <span class="c-due mono" data-due>Nov 29, 2026</span>
+        <span class="c-late" data-late>2 days</span>
+        <span class="c-meta mono">Due Nov 29, 2026 · 2 days late</span>
+        <span class="c-amount mono">$350.00</span>
+        <span class="c-action"><span class="row-status">Overdue</span></span>
+      </div>
+
+      <div class="lrow lrow-total">
+        <span class="c-client">Still owed</span>
+        <span class="c-amount mono" id="owed-total">$1,760.00</span>
+      </div>
+
+      <div class="paid-zone" id="paid-zone">
+        <div class="paid-label">Paid</div>
+        <div class="lrow is-paid" data-row="1043">
+          <span class="c-inv mono">#1043</span>
+          <span class="c-client">Holloway Legal</span>
+          <span class="c-due mono" data-paid-when>Paid today</span>
+          <span class="c-meta mono">Paid today</span>
+          <span class="c-amount mono">$2,280.00</span>
+          <span class="c-action"><span class="row-status">Annual report layout</span></span>
+          <span class="stamp" aria-hidden="true">Paid</span>
         </div>
-        <div class="browser-body">
-          <img src="screenshots/dashboard.png" alt="The Daybook dashboard: money owed, paid this month, and the overdue list">
-        </div>
-        <figcaption>The dashboard. The overdue list at the top is the point of the whole thing.</figcaption>
-      </figure>
+      </div>
+      <p class="ledger-foot">One page of Maya's book. The full account —
+      six clients, fourteen invoices — is in the demo, and it starts
+      exactly like this.</p>
     </div>
   </div>
 
-  <section class="block">
-    <h2>How it goes</h2>
-    <p class="intro">Nothing exotic. Three steps, same as you've always done
-    it — the difference is the tool remembers, so you don't have to.</p>
-    <div class="how">
-      <div>
-        <span class="n">step 1</span>
-        <h3>Add the client once</h3>
-        <p>Name, company, billing address. Next time they're a dropdown,
-        and every invoice you've sent them sits on their page.</p>
-      </div>
-      <div>
-        <span class="n">step 2</span>
-        <h3>Write the invoice</h3>
-        <p>Line items, quantities, tax if you charge it. The maths is done
-        as you type. Print it or save it as a PDF when you're ready to send.</p>
-      </div>
-      <div>
-        <span class="n">step 3</span>
-        <h3>Watch the due date do the work</h3>
-        <p>An unpaid invoice past its due date lands on the overdue list on
-        its own. When you chase it, Daybook drafts the awkward email —
-        friendly, firm, or final — with the real amount already in it.</p>
-      </div>
+  <!-- ------------------------------------------------------- the truths -->
+  <section class="entry truths">
+    <div class="truth">
+      <h2>Drafted, never sent</h2>
+      <p>Reminders are written by Daybook and sent by you, after you've
+      read them. Nothing goes to a client behind your back.</p>
+    </div>
+    <div class="truth">
+      <h2>Nothing leaves the browser</h2>
+      <p>Your clients and invoices live on your own machine. There is no
+      Daybook server keeping a copy — clear your browser data and they're
+      gone, which is the honest trade.</p>
+    </div>
+    <div class="truth">
+      <h2>Overdue is arithmetic</h2>
+      <p>An invoice is overdue because its due date passed, not because
+      someone remembered to mark it. The list at the top of this page
+      worked itself out from the calendar.</p>
     </div>
   </section>
 
-  <section class="block" id="features">
-    <h2>The four jobs it does</h2>
-    <p class="intro">One tool, four recurring chores. This is close to the
-    whole feature list — if a job isn't here, Daybook doesn't pretend
-    to do it.</p>
-    <div class="features-tabs">
-      <div class="tabbar" role="tablist" aria-label="Features">
-        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="invoicing">Invoicing</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="reminders">Reminders</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="clients">Clients</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="payments">Payments</button>
+  <!-- -------------------------------------------------------- the letter -->
+  <section class="entry">
+    <div class="entry-head">
+      <h2>The awkward email, already written</h2>
+      <p class="intro">Chasing money is the worst ten minutes of freelance
+      life, mostly because you have to write the email while annoyed.
+      Daybook writes it from the invoice itself — the amount, the due
+      date, the days late. This is the actual draft it produces for
+      invoice #1039, the one at the top of the ledger:</p>
+    </div>
+    <div class="letter" id="reminder-letter">Hi Priya,
+
+Hope you're well. A quick nudge about invoice #1039 for $600.00 — it was due Nov 1, 2026, so it's 30 days past due. No rush to reply, just the payment whenever you get a moment.
+
+Thanks again for the work — happy to help with the next thing once this one's squared away.
+
+— Maya Chen Design</div>
+    <p class="note">Three tones — friendly, firm, final notice. You read
+    it, adjust it, and send it yourself. In the demo you can open #1039
+    and watch this draft get written.</p>
+  </section>
+
+  <!-- ------------------------------------------------------ the four jobs -->
+  <section class="entry">
+    <div class="entry-head">
+      <h2>The four jobs it does</h2>
+      <p class="intro">One tool, four recurring chores. This is close to
+      the whole feature list — if a job isn't here, Daybook doesn't
+      pretend to do it.</p>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h3>Invoicing — totals that do themselves</h3>
+        <p>Line items, quantities, tax if you charge it — the maths
+        updates as you type, so the number at the bottom is never a
+        surprise, and never wrong in the client's favour.</p>
+        <p>When it's ready it prints as a plain, tidy invoice with your
+        business name and address at the top.</p>
       </div>
-      <div class="tab-panel is-active" data-panel="invoicing">
-        <figure class="shot" style="margin:0;">
-          <img src="screenshots/invoice-form.png" alt="Writing an invoice in Daybook: line items with the total worked out as you type">
-        </figure>
-        <div class="tab-copy">
-          <h3>Totals that do themselves</h3>
-          <p>Line items, quantities, tax if you charge it — the maths
-          updates as you type, so the number at the bottom is never a
-          surprise, and never wrong in the client's favour.</p>
-          <p>When it's ready it prints as a plain, tidy invoice with your
-          business name and address at the top.</p>
-        </div>
+      <figure class="screen">
+        <img src="screenshots/invoice-form.png" alt="Writing an invoice in Daybook: line items with the total worked out as you type">
+        <figcaption>Writing an invoice. The total is worked out as you type.</figcaption>
+      </figure>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h3>What the client gets</h3>
+        <p>A plain invoice document that prints cleanly — your business
+        name and address from Settings, the work itemised, the total at
+        the bottom. The same clean invoice every time, not whichever
+        version of a template you happened to open.</p>
       </div>
-      <div class="tab-panel" data-panel="reminders">
-        <figure class="shot" style="margin:0;">
-          <img src="screenshots/reminder.png" alt="A reminder draft in Daybook, written from an overdue invoice's real amount and due date">
-        </figure>
-        <div class="tab-copy">
-          <h3>The awkward email, drafted</h3>
-          <p>When an invoice goes past its due date, the Remind button
-          writes the email for you — the amount, the due date and the
-          days late are already filled in from the invoice itself.</p>
-          <p>Three tones: friendly, firm, final notice. You read it,
-          adjust it, and send it yourself. Nothing goes out on its own.</p>
-        </div>
+      <figure class="screen">
+        <img src="screenshots/invoice.png" alt="A Daybook invoice document, ready to print">
+        <figcaption>The printed document, ready to send.</figcaption>
+      </figure>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h3>Reminders — the awkward email, drafted</h3>
+        <p>When an invoice goes past its due date, the Remind button
+        writes the email for you — the amount, the due date and the days
+        late filled in from the invoice itself. The letter above is one
+        of these drafts, word for word.</p>
+        <p>Three tones: friendly, firm, final notice. Nothing goes out
+        on its own.</p>
       </div>
-      <div class="tab-panel" data-panel="clients">
-        <figure class="shot" style="margin:0;">
-          <img src="screenshots/clients.png" alt="The Daybook client list: what each client has been invoiced and what they still owe">
-        </figure>
-        <div class="tab-copy">
-          <h3>Everyone you bill, in one list</h3>
-          <p>Add a client once and they're a dropdown forever after.
-          The list keeps what each client has been invoiced in total,
-          and — the useful column — what they still owe.</p>
-          <p>Open a client and every invoice you've sent them is there,
-          paid and unpaid alike.</p>
-        </div>
+      <figure class="screen">
+        <img src="screenshots/reminder.png" alt="A reminder draft in Daybook, written from an overdue invoice's real amount and due date">
+        <figcaption>The Remind button, mid-draft, on a real overdue invoice.</figcaption>
+      </figure>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h3>Clients — everyone you bill, in one list</h3>
+        <p>Add a client once and they're a dropdown forever after. The
+        list keeps what each client has been invoiced in total, and —
+        the useful column — what they still owe.</p>
+        <p>Open a client and every invoice you've sent them is there,
+        paid and unpaid alike.</p>
       </div>
-      <div class="tab-panel" data-panel="payments">
-        <figure class="shot" style="margin:0;">
-          <img src="screenshots/paid.png" alt="A paid invoice in Daybook, marked paid with the date the money landed">
-        </figure>
-        <div class="tab-copy">
-          <h3>Paid is a fact, not a feeling</h3>
-          <p>When the money lands, one click records it. The invoice is
-          marked paid with the date, the dashboard totals move, and the
-          overdue list gets shorter.</p>
-          <p>What you're owed is always today's number — not an estimate
-          from the last time you sat down and counted.</p>
-        </div>
+      <figure class="screen">
+        <img src="screenshots/clients.png" alt="The Daybook client list: what each client has been invoiced and what they still owe">
+        <figcaption>Maya's six clients, and what each one still owes.</figcaption>
+      </figure>
+    </div>
+
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h3>Payments — paid is a fact, not a feeling</h3>
+        <p>When the money lands, one click records it. The invoice is
+        marked paid with the date, the dashboard totals move, and the
+        overdue list gets shorter. You did exactly this in the ledger at
+        the top of this page — that is the whole interaction.</p>
+        <p>What you're owed is always today's number — not an estimate
+        from the last time you sat down and counted.</p>
       </div>
+      <figure class="screen">
+        <img src="screenshots/paid.png" alt="A paid invoice in Daybook, marked paid with the date the money landed">
+        <figcaption>A paid invoice, with the date the money landed.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="block">
-    <h2>Daybook vs. the spreadsheet</h2>
-    <p class="intro">The spreadsheet worked, in the sense that the numbers
-    were in it somewhere. The honest side-by-side:</p>
+  <!-- ------------------------------------------------------ the comparison -->
+  <section class="entry">
+    <div class="entry-head">
+      <h2>Daybook vs. the spreadsheet</h2>
+      <p class="intro">The spreadsheet worked, in the sense that the
+      numbers were in it somewhere. The honest side-by-side:</p>
+    </div>
     <table class="compare">
       <tr><th></th><th>The spreadsheet</th><th class="us">Daybook</th></tr>
       <tr>
@@ -195,105 +283,70 @@
     </table>
   </section>
 
-  <section class="block">
-    <figure class="shot shot-wide" style="margin:0;">
-      <img src="screenshots/invoice.png" alt="A Daybook invoice document, ready to print">
-      <figcaption>What the client gets: a plain invoice that prints cleanly. Your business name and address come from Settings.</figcaption>
-    </figure>
-  </section>
-
-  <section class="block">
-    <h2>What freelancers say</h2>
-    <div class="quotes-wrap">
-      <div class="quotes-viewport">
-        <div class="quotes-track">
-          <blockquote class="one-quote">
-            <p>“I used to keep a list of who owed me in a notebook. An
-            actual paper notebook. This is better.”</p>
-            <cite>Ellen Brooks, illustrator, Chicago</cite>
-          </blockquote>
-          <blockquote class="one-quote">
-            <p>“The reminder drafts alone are worth it. Chasing money used
-            to ruin my Fridays — now it's a two-minute job.”</p>
-            <cite>Daniel Reyes, web developer, Denver</cite>
-          </blockquote>
-          <blockquote class="one-quote">
-            <p>“It does the three things I need and then gets out of the
-            way. I open it, I see the number, I close it.”</p>
-            <cite>Kate Lindqvist, copywriter, Minneapolis</cite>
-          </blockquote>
-          <blockquote class="one-quote">
-            <p>“My invoices stopped looking like homework. Clients pay
-            faster when the bill looks like it means it.”</p>
-            <cite>James Whitfield, carpenter, Leeds</cite>
-          </blockquote>
-        </div>
-      </div>
-      <div class="quotes-nav">
-        <button class="qbtn" id="q-prev" type="button" aria-label="Previous quote">&larr;</button>
-        <span class="qcount mono" id="q-count">1 / 4</span>
-        <button class="qbtn" id="q-next" type="button" aria-label="Next quote">&rarr;</button>
-      </div>
+  <!-- ----------------------------------------------------------- pricing -->
+  <section class="entry" id="pricing">
+    <div class="entry-head">
+      <h2>Pricing</h2>
+      <p class="intro">Start free. The paid plan is there for when the
+      books get busy — not before. Prices in USD; cancel whenever, and
+      your invoices stay readable after you do.</p>
     </div>
-  </section>
-
-  <section class="block" id="pricing">
-    <h2>Pricing</h2>
-    <p class="intro">Start free. The paid plan is there for when the
-    books get busy — not before.</p>
-    <div class="plans">
-      <div class="plan">
+    <div class="plan-entry">
+      <div class="plan-main">
         <h3>Starter</h3>
-        <p class="plan-price"><span class="mono">$0</span> free, for good</p>
-        <ul>
-          <li>Up to 5 clients</li>
-          <li>10 invoices a month</li>
-          <li>The overdue list on your dashboard</li>
-          <li>Print and PDF invoices</li>
-        </ul>
-        <p><a class="btn plain" href="signup.html">Start free</a></p>
+        <p class="plan-price"><span class="mono">$0</span> — free, for good</p>
       </div>
-      <div class="plan plan-pro">
+      <ul class="plan-list">
+        <li>Up to 5 clients</li>
+        <li>10 invoices a month</li>
+        <li>The overdue list on your dashboard</li>
+        <li>Print and PDF invoices</li>
+      </ul>
+      <p class="plan-cta"><a class="btn plain" href="signup.html">Start free</a></p>
+    </div>
+    <div class="plan-entry">
+      <div class="plan-main">
         <h3>Pro</h3>
         <p class="plan-price"><span class="mono">$9</span> a month</p>
-        <ul>
-          <li>Unlimited clients and invoices</li>
-          <li>Reminder drafts — friendly, firm, final</li>
-          <li>Your currency and tax rate in Settings</li>
-          <li>Up to three seats on one set of books</li>
-        </ul>
-        <p><a class="btn" href="signup.html">Start free</a></p>
       </div>
-    </div>
-    <p class="fineprint" style="margin-top:12px;">Prices in USD. Cancel whenever; your invoices stay readable after you do.</p>
-  </section>
-
-  <section class="block">
-    <div class="maker">
-      <div>
-        <h2>Why this exists</h2>
-        <p>I built Daybook because I was sending invoices from a Word doc.
-        I'd rename the file, change the number, forget to change the date,
-        and once — once — sent a client an invoice with the previous
-        client's name on it.</p>
-        <p>The big accounting packages were more than I needed and priced
-        like it. So this is the small version: clients, invoices, and an
-        honest list of what's outstanding. It does those things properly
-        and stays out of the way otherwise.</p>
-        <p><a class="btn" href="app.html?demo=1">See it with real data in it</a></p>
-      </div>
-      <div>
-        <h2 style="font-size:19px;">What it deliberately doesn't do</h2>
-        <p style="color:#3d3a34;">No expense tracking, no time tracking, no
-        inventory, no payroll. If you need those, you need a bigger tool
-        and that's fine. Daybook is for the send-invoice, get-paid part of
-        freelance life.</p>
-      </div>
+      <ul class="plan-list">
+        <li>Unlimited clients and invoices</li>
+        <li>Reminder drafts — friendly, firm, final</li>
+        <li>Your currency and tax rate in Settings</li>
+        <li>Up to three seats on one set of books</li>
+      </ul>
+      <p class="plan-cta"><a class="btn ink" href="signup.html">Start free</a></p>
     </div>
   </section>
 
-  <section class="block faq" id="faq">
-    <h2>Questions</h2>
+  <!-- ------------------------------------------------------ why it exists -->
+  <section class="entry maker">
+    <div>
+      <h2>Why this exists</h2>
+      <p>I built Daybook because I was sending invoices from a Word doc.
+      I'd rename the file, change the number, forget to change the date,
+      and once — once — sent a client an invoice with the previous
+      client's name on it.</p>
+      <p>The big accounting packages were more than I needed and priced
+      like it. So this is the small version: clients, invoices, and an
+      honest list of what's outstanding. It does those things properly
+      and stays out of the way otherwise.</p>
+      <p><a class="btn ink" href="app.html?demo=1">See it with real data in it</a></p>
+    </div>
+    <div>
+      <h2 class="sub">What it deliberately doesn't do</h2>
+      <p class="quiet">No expense tracking, no time tracking, no
+      inventory, no payroll. If you need those, you need a bigger tool
+      and that's fine. Daybook is for the send-invoice, get-paid part of
+      freelance life.</p>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------- faq -->
+  <section class="entry faq" id="faq">
+    <div class="entry-head">
+      <h2>Questions</h2>
+    </div>
     <div class="acc">
       <div class="acc-item">
         <h3 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false">Is my data stored online?</button></h3>
@@ -352,10 +405,8 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="js/motion.js"></script>
-<script src="js/landing.js"></script>
+<script src="js/store.js"></script>
+<script src="js/invoices.js"></script>
+<script src="js/ledger.js"></script>
 </body>
 </html>

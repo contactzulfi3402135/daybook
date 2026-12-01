@@ -105,8 +105,9 @@ PAID across the row in oxide red, ticks the big number down
 ($1,760 → $1,160), and moves the row below the rule to the paid side of
 the book. It runs the app's real maths on the demo account's real data.
 It works in memory only, on purpose: the demo account itself must always
-load clean at $1,760 owed, so the landing never writes to it. Without
-JS, the static ledger — same rows, same figures — reads perfectly.
+load clean at $1,760 owed, so the landing never writes the payment to
+it. Without JS, the static ledger — same rows, same figures — reads
+perfectly.
 
 **Motion choreography:** almost none, deliberately. A ledger doesn't
 bounce, and this page must not move like Parkview (whose rows settle) or
